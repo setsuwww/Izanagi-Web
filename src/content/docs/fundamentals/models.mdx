@@ -1,0 +1,397 @@
+---
+title: Models
+description: Learn how to define models, interact with database records, and manage data in Izanagi.
+---
+
+Models provide a convenient interface for interacting with database tables in Izanagi.
+
+A model represents a database table and provides methods for creating, retrieving, updating, and deleting records.
+
+Izanagi uses a lightweight model architecture built around explicit database connections and mass assignment protection.
+
+## Creating a Model
+
+To create a model, extend the `Model` class and define its table name.
+
+```python
+from izanagi.database import Model
+
+
+class User(Model):
+    table = "users"
+    fillable = (
+        "name",
+        "email",
+        "password",
+    )
+```
+
+The `table` property specifies which database table the model represents.
+
+The `fillable` property defines which fields can be assigned through `create()` and `update()`.
+
+## Database Connection
+
+Every model requires a `Database` instance.
+
+```python
+from izanagi.database import Database
+
+database = Database("database/app.db")
+
+users = User(database)
+```
+
+You can also use an in-memory database:
+
+```python
+database = Database(":memory:")
+
+users = User(database)
+```
+
+An in-memory database is useful for testing and temporary operations.
+
+## Model Configuration
+
+Models support the following configuration properties:
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `table` | `str \| None` | `None` | Database table name. |
+| `fillable` | `tuple[str, ...]` | `()` | Mass assignable fields. |
+| `primary_key` | `str` | `"id"` | Primary key column. |
+| `timestamps` | `bool` | `True` | Automatically manage timestamps. |
+
+These properties can be defined directly on the model:
+
+```python
+class Product(Model):
+    table = "products"
+    fillable = (
+        "name",
+        "price",
+        "description",
+    )
+    primary_key = "id"
+    timestamps = True
+```
+
+You can also override configuration when creating a model instance:
+
+```python
+products = Product(
+    database,
+    table="store_products",
+    fillable=("name", "price"),
+    primary_key="product_id",
+    timestamps=False,
+)
+```
+
+Model configuration is validated during initialization.
+
+Invalid SQL identifiers, duplicate fillable fields, and primary keys included in `fillable` are rejected.
+
+## Creating Records
+
+Use `create()` to insert a new database record.
+
+```python
+user = users.create({
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "secret",
+})
+```
+
+The method returns the newly created record as a dictionary.
+
+```python
+{
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "secret",
+    "created_at": "...",
+    "updated_at": "..."
+}
+```
+
+The primary key is automatically retrieved using the database insert result unless explicitly provided by the database operation.
+
+When timestamps are enabled, Izanagi automatically generates `created_at` and `updated_at` using UTC ISO 8601 timestamps.
+
+**Method signature:**
+
+```python
+create(data: Mapping[str, Any]) -> dict[str, Any] | None
+```
+
+## Retrieving Records
+
+### Find by Primary Key
+
+Use `find()` to retrieve a record by its primary key.
+
+```python
+user = users.find(1)
+```
+
+Returns a dictionary if the record exists, otherwise `None`.
+
+```python
+find(identifier: Any) -> dict[str, Any] | None
+```
+
+### Retrieve All Records
+
+Use `all()` to retrieve every record from the table.
+
+```python
+all_users = users.all()
+```
+
+Records are ordered by the primary key in ascending order.
+
+```python
+all() -> list[dict[str, Any]]
+```
+
+### Retrieve Records by Field
+
+Use `where()` to retrieve all records matching a field value.
+
+```python
+active_users = users.where("status", "active")
+```
+
+The method returns a list of dictionaries.
+
+Only fields declared in `fillable`, the primary key, and automatic timestamp fields can be queried.
+
+```python
+where(
+    field: str,
+    value: Any,
+) -> list[dict[str, Any]]
+```
+
+### Retrieve the First Matching Record
+
+Use `first_where()` to retrieve the first matching record.
+
+```python
+user = users.first_where(
+    "email",
+    "john@example.com",
+)
+```
+
+Returns a dictionary if a matching record exists, otherwise `None`.
+
+```python
+first_where(
+    field: str,
+    value: Any,
+) -> dict[str, Any] | None
+```
+
+## Updating Records
+
+Use `update()` to modify an existing record.
+
+```python
+user = users.update(
+    1,
+    {
+        "name": "John Smith",
+    },
+)
+```
+
+The method updates the specified fields and returns the updated record.
+
+When timestamps are enabled, `updated_at` is automatically refreshed.
+
+```python
+update(
+    identifier: Any,
+    data: Mapping[str, Any],
+) -> dict[str, Any] | None
+```
+
+Only fields declared in `fillable` can be updated through mass assignment.
+
+## Deleting Records
+
+Use `delete()` to remove a record by its primary key.
+
+```python
+deleted = users.delete(1)
+```
+
+The method returns a boolean:
+
+- `True` if a record was deleted.
+- `False` if no matching record was found.
+
+```python
+delete(identifier: Any) -> bool
+```
+
+## Counting Records
+
+Use `count()` to retrieve the total number of records in a table.
+
+```python
+total_users = users.count()
+```
+
+Returns an integer.
+
+```python
+count() -> int
+```
+
+## Checking Record Existence
+
+Use `exists()` to check whether a record exists by its primary key.
+
+```python
+if users.exists(1):
+    print("User exists.")
+```
+
+Returns `True` when the record exists and `False` otherwise.
+
+```python
+exists(identifier: Any) -> bool
+```
+
+## Mass Assignment Protection
+
+Izanagi restricts mass assignment through the `fillable` property.
+
+Consider the following model:
+
+```python
+class User(Model):
+    table = "users"
+    fillable = ("name", "email")
+```
+
+This operation is allowed:
+
+```python
+users.create({
+    "name": "John Doe",
+    "email": "john@example.com",
+})
+```
+
+However, attempting to assign an undeclared field raises a `ValueError`:
+
+```python
+users.create({
+    "name": "John Doe",
+    "email": "john@example.com",
+    "is_admin": True,
+})
+```
+
+This protection also applies to `update()`.
+
+The primary key and timestamp fields cannot be mass assigned through the normal data payload.
+
+## Automatic Timestamps
+
+Models automatically manage two timestamp fields when `timestamps` is enabled.
+
+| Field | Description |
+|---|---|
+| `created_at` | Time when the record was created. |
+| `updated_at` | Time when the record was last updated. |
+
+Both values use UTC and ISO 8601 formatting.
+
+To disable automatic timestamps:
+
+```python
+class Log(Model):
+    table = "logs"
+    fillable = ("message",)
+    timestamps = False
+```
+
+When timestamps are disabled, Izanagi does not automatically insert or update these fields.
+
+## Complete Example
+
+The following example demonstrates a simple model workflow.
+
+```python
+from izanagi.database import Database, Model
+
+
+class User(Model):
+    table = "users"
+    fillable = ("name", "email")
+
+
+database = Database(":memory:")
+
+database.execute("""
+    CREATE TABLE users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )
+""")
+
+users = User(database)
+
+# Create
+user = users.create({
+    "name": "John Doe",
+    "email": "john@example.com",
+})
+
+# Retrieve
+user = users.find(1)
+
+# Query
+matching_users = users.where("name", "John Doe")
+
+# Update
+updated_user = users.update(1, {
+    "name": "John Smith",
+})
+
+# Count
+total_users = users.count()
+
+# Check existence
+user_exists = users.exists(1)
+
+# Delete
+deleted = users.delete(1)
+
+database.close()
+```
+
+## API Reference
+
+| Method | Return Type | Description |
+|---|---|---|
+| `create(data)` | `dict \| None` | Create a new record. |
+| `find(identifier)` | `dict \| None` | Find a record by primary key. |
+| `all()` | `list[dict]` | Retrieve all records. |
+| `where(field, value)` | `list[dict]` | Retrieve matching records. |
+| `first_where(field, value)` | `dict \| None` | Retrieve the first matching record. |
+| `update(identifier, data)` | `dict \| None` | Update an existing record. |
+| `delete(identifier)` | `bool` | Delete a record. |
+| `count()` | `int` | Count all records. |
+| `exists(identifier)` | `bool` | Check whether a record exists. |
