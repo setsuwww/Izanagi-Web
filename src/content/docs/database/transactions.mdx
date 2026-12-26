@@ -1,0 +1,26 @@
+---
+title: Transactions
+description: Overview of SQLite transaction support in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi includes **transaction support** for its SQLite database backend so multiple database writes can succeed or fail together as an atomic unit.
+
+## Why Transactions Matter
+
+When an operation performs several related writes—such as creating a user record alongside an initial session or audit entry—executing those writes within a transaction prevents partial state if a later statement fails.
+
+## Current Backend
+
+Transactions operate against the SQLite backend configured through `izanagi.database.Database` and `database/connection.py`.
+
+<Aside type="note">
+**API signature status:** The official Izanagi README confirms transaction support in the database layer, but the Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Exact method names, context manager syntax, commit/rollback behavior, and nested transaction semantics are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Connections](/database/connections/)
+- [Models](/fundamentals/models/)
+- [Migrations](/database/migrations/)

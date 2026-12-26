@@ -1,0 +1,44 @@
+---
+title: Middleware
+description: Global middleware, middleware groups, route-level middleware, and built-in middleware in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi supports middleware for inspecting, modifying, securing, or short-circuiting HTTP requests and responses.
+
+## Middleware Scopes
+
+Middleware can be applied at three scopes:
+
+| Scope | Description |
+| --- | --- |
+| **Global middleware** | Applied to requests across the entire application |
+| **Middleware groups** | Reusable collections of middleware applied together |
+| **Route-level middleware** | Attached to specific HTTP routes |
+
+## Built-in Middleware
+
+The framework provides the following built-in middleware:
+
+| Middleware | Responsibility |
+| --- | --- |
+| **Authentication middleware** | Resolves and exposes authentication/session state for requests |
+| **Guest middleware** | Restricts access to unauthenticated visitors |
+| **Required-authentication middleware** | Protects routes that require an authenticated session |
+| **CORS middleware** | Handles Cross-Origin Resource Sharing headers and behavior |
+| **Request logging** | Records incoming HTTP request activity |
+| **Security headers** | Adds HTTP security headers to responses |
+
+For details on how authentication, guest, and required-authentication middleware interact with sessions and cookies, see [Authentication Middleware](/authentication/middleware/).
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Exact class/function names, import paths, middleware execution order, configuration arguments (for example CORS options and security header defaults), and registration syntax are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Routing](/fundamentals/routing/)
+- [Requests](/fundamentals/requests/)
+- [Responses](/fundamentals/responses/)
+- [Authentication Middleware](/authentication/middleware/)

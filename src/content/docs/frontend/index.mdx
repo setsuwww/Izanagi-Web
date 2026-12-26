@@ -1,0 +1,36 @@
+---
+title: Frontend
+description: Overview of HTML rendering and frontend integration status in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi renders dynamic HTML using **Jinja2** templates stored in `app/view/` and supports **automatic view routing** so HTML pages can be served without defining an explicit route for every file.
+
+## Verified Frontend Layer
+
+A generated Izanagi project includes:
+
+```text
+my-project/
+└── app/
+    └── view/
+        ├── index.html
+        └── user.html
+```
+
+For details on how views fit into the MCRV architecture, see [Views](/fundamentals/views/) and [Routing](/fundamentals/routing/).
+
+## Frontend Tooling Status
+
+<Aside type="note">
+The official Izanagi README does **not** currently list built-in Vite, Tailwind CSS, or asset bundler integrations, and the framework Python source code (`src/izanagi/`) is not present in this workspace. The topic pages below preserve the planned documentation structure and avoid documenting unverified APIs.
+</Aside>
+
+| Topic | Current Verification Status |
+| --- | --- |
+| [Jinja2 Views](/fundamentals/views/) | Confirmed in official Izanagi README |
+| [Automatic View Routing](/fundamentals/routing/) | Confirmed in official Izanagi README |
+| [Vite](/frontend/vite/) | Not listed in current README; requires source verification |
+| [Tailwind CSS](/frontend/tailwindcss/) | Not listed in current README; requires source verification |
+| [Assets](/frontend/assets/) | Not listed in current README; requires source verification |

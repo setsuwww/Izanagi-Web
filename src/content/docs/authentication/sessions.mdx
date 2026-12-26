@@ -1,0 +1,32 @@
+---
+title: Sessions
+description: Database-backed sessions, expiration, and HTTP-only session cookies in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi manages authenticated state using **database-backed sessions** rather than storing full session payloads inside client-side cookies.
+
+## Confirmed Session Characteristics
+
+| Feature | Behavior |
+| --- | --- |
+| **Storage backend** | Database-backed (SQLite) |
+| **Expiration** | Sessions support expiration |
+| **Cookie security** | Uses HTTP-only session cookies |
+| **Middleware integration** | Works with authentication, guest, and required-authentication middleware |
+
+## Security Benefits
+
+- **HTTP-only cookies** prevent client-side JavaScript from reading the session cookie via `document.cookie`, reducing exposure to XSS token theft.
+- **Database-backed storage** allows server-side session lookup, expiration enforcement, and invalidation.
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Exact session table schema, cookie name, `SameSite`/`Secure` flags, default TTL/expiration duration, and session manager API signatures are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Login](/authentication/login/)
+- [Authentication Middleware](/authentication/middleware/)
+- [Responses](/fundamentals/responses/)

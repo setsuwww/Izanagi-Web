@@ -1,0 +1,51 @@
+---
+title: Generators
+description: Scaffolding commands for projects, application contexts, migrations, and seeders in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The Izanagi CLI provides generator commands to scaffold new projects and project components consistently.
+
+## Available Generators
+
+| Command | Output |
+| --- | --- |
+| `izanagi init <name>` | Scaffolds a new Izanagi project directory (`app/`, `config/`, `database/`, `.env`, `.gitignore`, `main.py`, `README.md`) |
+| `izanagi make:migration <name>` | Generates a new migration file in `database/migrations/` |
+| `izanagi make:seeder <name>` | Generates a new seeder file in `database/seeders/` |
+| `izanagi createcontext <name>` | Generates an application context |
+
+## Examples
+
+### New Project
+
+```bash
+izanagi init my-project
+```
+
+See [Project Structure](/getting-started/project-structure/) for the full directory tree created by `izanagi init`.
+
+### Application Context
+
+```bash
+izanagi createcontext <name>
+```
+
+<Aside type="note">
+**API details status:** The exact files and boilerplate produced by `izanagi createcontext <name>` require inspection of the generator templates inside `src/izanagi/`, which is not included in this documentation workspace.
+</Aside>
+
+### Migration and Seeder
+
+```bash
+izanagi make:migration create_users_table
+izanagi make:seeder users_seeder
+```
+
+## Related Guides
+
+- [CLI: Commands](/cli/commands/)
+- [CLI: Migrations](/cli/migrations/)
+- [CLI: Seeders](/cli/seeders/)
+- [Project Structure](/getting-started/project-structure/)

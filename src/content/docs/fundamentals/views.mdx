@@ -1,0 +1,39 @@
+---
+title: Views
+description: Rendering dynamic HTML templates with Jinja2 and automatic view routing in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi uses **Jinja2** to render dynamic HTML templates. Views form the presentation layer of the MCRV architecture and reside in `app/view/`.
+
+## View Directory
+
+A generated Izanagi project creates `app/view/` with starter HTML files:
+
+```text
+my-project/
+└── app/
+    └── view/
+        ├── index.html
+        └── user.html
+```
+
+## Automatic View Routing
+
+Izanagi can serve HTML views automatically without requiring an explicit route definition for every page. Placing templates under `app/view/` keeps standard HTML pages organized and accessible.
+
+## Dynamic Rendering with Jinja2
+
+Because Izanagi uses Jinja2 as its template engine, standard template responsibilities—such as separating presentation markup from controller and model logic—belong inside `app/view/`.
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Framework-specific view helper signatures, automatic template context variables (such as current user or request helpers), and Jinja2 loader configuration options are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Routing](/fundamentals/routing/)
+- [Controllers](/fundamentals/controllers/)
+- [Responses](/fundamentals/responses/)
+- [Frontend Overview](/frontend/)

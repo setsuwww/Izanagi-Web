@@ -1,0 +1,24 @@
+---
+title: Tailwind CSS
+description: Status of Tailwind CSS documentation for Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">
+**Not verified in current framework source:** Built-in Tailwind CSS integration is **not listed** in the official Izanagi README provided with this repository, and the Python framework source code (`src/izanagi/`) is not included in this workspace.
+</Aside>
+
+## What Is Currently Confirmed
+
+Izanagi currently documents **Jinja2 HTML templates** located in `app/view/` and served through automatic view routing. No built-in Tailwind CLI wrapper, template integration helper, or configuration option is documented in the available framework materials.
+
+## Scope & Next Steps
+
+To avoid presenting unverified plugins or third-party setup assumptions as native Izanagi APIs, framework-specific Tailwind CSS instructions are intentionally withheld until verified against `src/izanagi/` and generated project templates.
+
+## Related Guides
+
+- [Views](/fundamentals/views/)
+- [Frontend Overview](/frontend/)
+- [Frontend Configuration](/configuration/frontend/)

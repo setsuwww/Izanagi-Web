@@ -1,0 +1,56 @@
+---
+title: Controllers
+description: Role and organization of controllers inside the Izanagi MCRV architecture.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+In the Izanagi MCRV architecture, **controllers** contain application logic and live inside `app/controller/`.
+
+## Role in MCRV
+
+| Layer | Responsibility |
+| --- | --- |
+| Model (`app/model/`) | Data structure, validation, and database interaction |
+| **Controller (`app/controller/`)** | Application logic bridging routes, models, and views |
+| Route (`app/route/`) | HTTP endpoint definitions and dispatch |
+| View (`app/view/`) | HTML presentation rendered with Jinja2 |
+
+Keeping application logic inside `app/controller/` keeps route definitions concise and prevents database queries or business rules from leaking into HTML templates.
+
+## Where Controllers Live
+
+Generated Izanagi projects include a dedicated directory for controllers:
+
+```text
+my-project/
+└── app/
+    ├── model/
+    ├── controller/
+    ├── route/
+    └── view/
+```
+
+## Interacting with Models
+
+Controllers typically coordinate verified model operations such as creating, retrieving, updating, and deleting records using `izanagi.database.Model`. See [Models](/fundamentals/models/) for the full verified model API:
+
+- `create(data)`
+- `find(identifier)`
+- `all()`
+- `where(field, value)`
+- `first_where(field, value)`
+- `update(identifier, data)`
+- `delete(identifier)`
+- `count()`
+- `exists(identifier)`
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Base controller classes, decorator helpers, and exact request/response parameter signatures should be verified directly against the Izanagi framework source before publishing code examples for controller classes.
+</Aside>
+
+## Related Guides
+
+- [Models](/fundamentals/models/)
+- [Routing](/fundamentals/routing/)
+- [Views](/fundamentals/views/)

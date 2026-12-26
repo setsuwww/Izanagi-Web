@@ -1,0 +1,77 @@
+---
+title: Migration Commands
+description: CLI commands for creating, applying, inspecting, rolling back, resetting, and refreshing database migrations.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Run all migration commands from inside your generated Izanagi project directory.
+
+## Generate a Migration
+
+```bash
+izanagi make:migration <name>
+```
+
+Creates a new migration file in `database/migrations/`.
+
+## Run Pending Migrations
+
+```bash
+izanagi migrate
+```
+
+Applies all pending migrations to the SQLite database.
+
+## Display Migration Status
+
+```bash
+izanagi migrate:status
+```
+
+Shows which migrations have been applied and which are pending.
+
+## Roll Back the Latest Batch
+
+```bash
+izanagi migrate:rollback
+```
+
+Rolls back the most recently applied migration batch.
+
+## Reset All Migrations
+
+```bash
+izanagi migrate:reset
+```
+
+Rolls back all applied migrations.
+
+## Fresh Migration (Destructive)
+
+```bash
+izanagi migrate:fresh
+```
+
+Drops existing application tables and reruns all migrations from scratch.
+
+<Aside type="caution">
+`izanagi migrate:fresh` is destructive and removes existing application tables and data. Do not execute it against a database containing data you need to preserve.
+</Aside>
+
+## Quick Comparison
+
+| Command | Effect | Destructive |
+| --- | --- | --- |
+| `izanagi make:migration <name>` | Generates a migration file | No |
+| `izanagi migrate` | Applies pending migrations | No |
+| `izanagi migrate:status` | Prints migration status | No |
+| `izanagi migrate:rollback` | Rolls back the latest batch | Reverts latest batch |
+| `izanagi migrate:reset` | Rolls back all applied migrations | Reverts all applied |
+| `izanagi migrate:fresh` | Drops application tables and reruns migrations | **Yes** |
+
+## Related Guides
+
+- [Database: Migrations](/database/migrations/)
+- [CLI: Commands](/cli/commands/)
+- [CLI: Seeders](/cli/seeders/)

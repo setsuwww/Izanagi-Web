@@ -1,0 +1,27 @@
+---
+title: Fundamentals
+description: Core MCRV architecture, ASGI HTTP engine, automatic view routing, templates, and middleware concepts in Izanagi.
+---
+
+Izanagi organizes web applications around the **MCRV architecture**—Model, Controller, Route, and View—backed by an ASGI-based HTTP engine, middleware pipeline, and Jinja2 templates.
+
+## The MCRV Layers
+
+| Layer | Directory | Responsibility |
+| --- | --- | --- |
+| [Models](/fundamentals/models/) | `app/model/` | Data structure and database interaction |
+| [Controllers](/fundamentals/controllers/) | `app/controller/` | Application logic |
+| [Routing](/fundamentals/routing/) | `app/route/` | HTTP endpoint definitions and automatic view routing |
+| [Views](/fundamentals/views/) | `app/view/` | User interface and Jinja2 HTML presentation |
+
+## Supporting HTTP Concepts
+
+| Topic | Role |
+| --- | --- |
+| [Middleware](/fundamentals/middleware/) | Intercept requests and responses globally, in groups, or per route |
+| [Requests](/fundamentals/requests/) | ASGI-based incoming HTTP request handling |
+| [Responses](/fundamentals/responses/) | HTTP responses and rendered Jinja2 HTML output |
+
+## API Documentation Scope
+
+The [Models](/fundamentals/models/) guide reflects the full verified `izanagi.database.Model` API present in this documentation repository. For other runtime layers whose Python source modules (`src/izanagi/`) are not included in this workspace, each page documents verified architecture, behavior, and CLI conventions from the official Izanagi README without guessing unverified Python signatures.

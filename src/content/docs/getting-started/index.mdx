@@ -1,0 +1,33 @@
+---
+title: Getting Started
+description: Start building web applications with Izanagi, from requirements and installation to project structure.
+---
+
+Izanagi is a Python web framework structured around the **MCRV architecture** (Model, Controller, Route, and View). It combines an ASGI-based HTTP engine, Jinja2 templates, SQLite database tooling, middleware, authentication utilities, and an integrated CLI.
+
+## Requirements
+
+- **Python 3.11 or newer**
+
+## Recommended Path
+
+Follow these guides in order to get a working application running:
+
+| Guide | What It Covers |
+| --- | --- |
+| [Installation](/getting-started/installation/) | Installing Izanagi with `pip` and setting up a local framework development environment |
+| [First Application](/getting-started/first-application/) | Scaffolding a project, running migrations, starting the dev server, and working with a model |
+| [Project Structure](/getting-started/project-structure/) | Understanding every directory and file created by `izanagi init` |
+
+## Design Priorities
+
+Izanagi emphasizes:
+
+- Maintainable MCRV architecture with clear separation of responsibilities
+- Readable, explicit code and lightweight dependencies
+- Built-in CLI workflows for scaffolding and database lifecycle tasks
+- Security-conscious defaults such as mass assignment protection on models, parameterized SQL execution, PBKDF2-HMAC-SHA256 password hashing, and HTTP-only session cookies
+
+## Next Steps
+
+Begin with [Installation](/getting-started/installation/).

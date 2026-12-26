@@ -1,0 +1,26 @@
+---
+title: Frontend Configuration
+description: Configuration overview for views and frontend tooling in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+In the verified Izanagi project structure, frontend presentation is handled through **Jinja2 HTML templates** placed in `app/view/`:
+
+```text
+my-project/
+└── app/
+    └── view/
+        ├── index.html
+        └── user.html
+```
+
+<Aside type="note">
+**Documentation scope:** Built-in Vite, Tailwind CSS, or asset pipeline configuration keys are **not listed** in the official Izanagi framework README, and the Python framework source code (`src/izanagi/`) is not included in this documentation workspace. No unverified frontend configuration keys or plugin settings are documented here.
+</Aside>
+
+## Related Guides
+
+- [Frontend Overview](/frontend/)
+- [Views](/fundamentals/views/)
+- [Application Configuration](/configuration/application/)

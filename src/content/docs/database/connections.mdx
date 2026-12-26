@@ -1,0 +1,87 @@
+---
+title: Connections
+description: Managing SQLite database connections in Izanagi using izanagi.database.Database.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi uses explicit SQLite database connections managed through the `Database` class in `izanagi.database`. In a generated project, connection setup is organized in `database/connection.py`.
+
+## File-Based Connection
+
+Open a persistent SQLite database file by passing its path to `Database`:
+
+```python
+from izanagi.database import Database
+
+database = Database("database/app.db")
+```
+
+## In-Memory Connection
+
+For testing or temporary operations, pass `":memory:"`:
+
+```python
+from izanagi.database import Database
+
+database = Database(":memory:")
+```
+
+## Executing Parameterized SQL
+
+The verified `Database` interface supports executing SQL statements via `execute()`:
+
+```python
+from izanagi.database import Database
+
+database = Database(":memory:")
+
+database.execute("""
+    CREATE TABLE users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )
+""")
+```
+
+Izanagi supports parameterized SQL execution to prevent SQL injection when passing runtime values.
+
+## Using a Connection with Models
+
+Every `Model` instance receives a `Database` instance explicitly:
+
+```python
+from izanagi.database import Database, Model
+
+
+class User(Model):
+    table = "users"
+    fillable = ("name", "email")
+
+
+database = Database("database/app.db")
+users = User(database)
+```
+
+See [Models](/fundamentals/models/) for the full verified model API.
+
+## Closing Connections
+
+Close a database connection when you are done using it:
+
+```python
+database.close()
+```
+
+<Aside type="note">
+**API signature status:** `Database(path)`, `execute(sql)`, and `close()` are verified from the existing Izanagi `Models` documentation. Additional query helper methods, connection options, pooling behavior, and context manager (`with Database(...)`) support require verification against the `src/izanagi/` source repository.
+</Aside>
+
+## Related Guides
+
+- [Models](/fundamentals/models/)
+- [Transactions](/database/transactions/)
+- [Database Configuration](/configuration/database/)

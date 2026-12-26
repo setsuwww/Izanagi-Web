@@ -1,0 +1,33 @@
+---
+title: Vite
+description: Status of Vite frontend integration documentation for Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">
+**Not verified in current framework source:** Vite integration is **not listed** in the official Izanagi README provided with this repository, and the Python framework source code (`src/izanagi/`) is not included in this workspace.
+</Aside>
+
+## What Is Currently Confirmed
+
+The verified Izanagi frontend layer uses:
+
+- **Jinja2** for dynamic HTML rendering
+- **`app/view/`** for HTML templates (for example `index.html` and `user.html`)
+- **Automatic view routing** for serving HTML views without defining an explicit route for every page
+
+## Why No Vite API Is Shown Here
+
+To keep the official documentation accurate, this page does not invent Vite template directives, plugin names, configuration keys, or CLI commands. Once Vite integration exists in `src/izanagi/` and its source files are inspected directly, this page should document:
+
+- Installation and configuration options
+- Development server integration alongside `izanagi dev`
+- Production build output and manifest resolution
+- Verified Jinja2 template helpers
+
+## Related Guides
+
+- [Views](/fundamentals/views/)
+- [Frontend Overview](/frontend/)
+- [Frontend Configuration](/configuration/frontend/)
