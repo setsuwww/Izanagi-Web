@@ -1,0 +1,72 @@
+---
+title: Izanagi Documentation
+description: Official documentation for Izanagi, a lightweight Python web framework built around the MCRV architecture.
+hero:
+  title: Izanagi
+  tagline: Create with purpose. Build with Izanagi.
+  actions:
+    - text: Get Started
+      link: /docs/getting-started/
+      icon: right-arrow
+    - text: Back to Home
+      link: /
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Izanagi is a lightweight Python web framework built around the **MCRV architecture** (Model, Controller, Route, and View). Build server-rendered web applications with **Python 3.11+**, **ASGI**, **Jinja2**, **SQLite**, **Vite**, and **Tailwind CSS**.
+
+## MCRV Architecture
+
+| Component | Directory | Responsibility |
+| --- | --- | --- |
+| **Model** | `app/model/` | Data structure and database interaction |
+| **Controller** | `app/controller/` | Application logic |
+| **Route** | `app/route/` | HTTP endpoint definitions |
+| **View** | `app/view/` | User interface and HTML presentation |
+
+## Quick Start
+
+```bash
+pip install izanagi
+izanagi init my-project
+cd my-project
+izanagi migrate
+izanagi dev
+```
+
+For Vite and Tailwind CSS integration, pass `--frontend` to `izanagi init`. See [Frontend Overview](/docs/frontend/) for details.
+
+## Explore the Documentation
+
+<CardGrid>
+	<Card title="Getting Started" icon="rocket">
+		Requirements, installation, first project walkthrough, and directory structure.
+		[Read Getting Started →](/docs/getting-started/)
+	</Card>
+	<Card title="Fundamentals" icon="open-book">
+		MCRV layers, ASGI request handling, automatic view routing, Jinja2 templates, and middleware.
+		[Explore Fundamentals →](/docs/fundamentals/)
+	</Card>
+	<Card title="Database" icon="seti:db">
+		SQLite connections, models, parameterized SQL, migrations, seeders, and transactions.
+		[Explore Database →](/docs/database/)
+	</Card>
+	<Card title="Frontend" icon="laptop">
+		Vite dev server with HMR, Tailwind CSS, production manifest builds, and the `vite()` helper.
+		[Explore Frontend →](/docs/frontend/)
+	</Card>
+	<Card title="Configuration" icon="setting">
+		Application, database, environment, and frontend configuration overview.
+		[Explore Configuration →](/docs/configuration/)
+	</Card>
+	<Card title="Authentication" icon="approve-check">
+		PBKDF2-HMAC-SHA256 hashing, registration, login, database-backed sessions, and auth middleware.
+		[Explore Authentication →](/docs/authentication/)
+	</Card>
+	<Card title="CLI Reference" icon="seti:shell">
+		All 13 built-in commands for scaffolding, serving, migrations, seeders, and contexts.
+		[Explore CLI →](/docs/cli/)
+	</Card>
+</CardGrid>

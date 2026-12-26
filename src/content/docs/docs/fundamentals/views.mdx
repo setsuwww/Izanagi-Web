@@ -1,0 +1,69 @@
+---
+title: Views
+description: Server-side HTML rendering with Jinja2 templates, layouts, components, and automatic view routing in Izanagi.
+---
+
+Izanagi uses **Jinja2** for server-side HTML rendering. Views form the presentation layer of the MCRV architecture and reside in `app/view/`.
+
+## Supported Template Features
+
+- Template inheritance
+- Reusable components
+- Template variables
+- Conditional rendering
+- Loops
+- Custom template filters and globals
+
+## View Directory Layout
+
+Layouts and reusable components can be organized inside `app/view/layouts/` and `app/view/components/`:
+
+```text
+my-project/
+└── app/
+    └── view/
+        ├── layouts/
+        ├── components/
+        ├── index.html
+        └── user.html
+```
+
+## Example Layout with `vite()`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    {{ vite() }}
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
+```
+
+## Extending a Layout
+
+```html
+{% extends "layouts/app.html" %}
+
+{% block content %}
+    <h1>Welcome to Izanagi</h1>
+    <p>{{ message }}</p>
+{% endblock %}
+```
+
+## Automatic View Routing
+
+Izanagi supports automatic view routing, allowing HTML views in `app/view/` to be served without manually defining a route for every page.
+
+## Related Guides
+
+- [Routing](/docs/fundamentals/routing/)
+- [Vite](/docs/frontend/vite/)
+- [Assets](/docs/frontend/assets/)
+- [Responses](/docs/fundamentals/responses/)

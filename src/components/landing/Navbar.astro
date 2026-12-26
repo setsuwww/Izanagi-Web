@@ -1,0 +1,213 @@
+---
+const githubUrl = 'https://github.com/setsuwww/Flawshy';
+const navLinks = [
+	{ label: 'Features', href: '#features' },
+	{ label: 'Architecture', href: '#architecture' },
+	{ label: 'Frontend', href: '#frontend' },
+	{ label: 'Documentation', href: '/docs/' },
+	{ label: 'GitHub', href: githubUrl, external: true },
+];
+---
+
+<header class="site-header" id="site-header">
+	<div class="container site-header__inner">
+		<a class="brand" href="/" aria-label="Izanagi home">
+			<svg class="brand__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+				<rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.75" />
+				<path d="M7.5 7.5H16.5M12 7.5V16.5M7.5 16.5H16.5" stroke="#6c8cff" stroke-width="2" stroke-linecap="square" />
+			</svg>
+			<span>Izanagi</span>
+		</a>
+
+		<nav class="site-nav" aria-label="Primary">
+			{navLinks.map((item) => (
+				<a
+					class="site-nav__link"
+					href={item.href}
+					target={item.external ? '_blank' : undefined}
+					rel={item.external ? 'noopener noreferrer' : undefined}
+				>
+					{item.label}
+				</a>
+			))}
+		</nav>
+
+		<div class="site-header__actions">
+			<a class="btn btn--primary site-header__cta" href="/docs/getting-started/">Get Started</a>
+			<button
+				class="menu-toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="mobile-nav"
+				aria-label="Toggle navigation menu"
+				id="menu-toggle"
+			>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div class="mobile-nav" id="mobile-nav" hidden>
+		<div class="container mobile-nav__inner">
+			{navLinks.map((item) => (
+				<a
+					class="mobile-nav__link"
+					href={item.href}
+					target={item.external ? '_blank' : undefined}
+					rel={item.external ? 'noopener noreferrer' : undefined}
+				>
+					{item.label}
+				</a>
+			))}
+			<a class="btn btn--primary mobile-nav__cta" href="/docs/getting-started/">Get Started</a>
+		</div>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background-color: rgba(11, 14, 20, 0.88);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.site-header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		height: var(--nav-height);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.625rem;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		color: var(--ink);
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.brand__mark {
+		color: var(--ink);
+		flex-shrink: 0;
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: 1.75rem;
+	}
+
+	.site-nav__link {
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--ink-secondary);
+		white-space: nowrap;
+		flex-shrink: 0;
+		padding-block: 0.25rem;
+		position: relative;
+		transition: color 150ms var(--ease);
+	}
+
+	.site-nav__link:hover {
+		color: var(--ink);
+		text-decoration: underline;
+		text-underline-offset: 6px;
+		text-decoration-color: var(--border-strong);
+	}
+
+	.site-header__actions {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		flex-shrink: 0;
+	}
+
+	.site-header__cta {
+		min-height: 38px;
+		padding: 0.5rem 1rem;
+		font-size: 0.875rem;
+	}
+
+	.menu-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border);
+		background: transparent;
+		color: var(--ink);
+		cursor: pointer;
+	}
+
+	.mobile-nav {
+		border-top: 1px solid var(--border);
+		background-color: var(--bg);
+	}
+
+	.mobile-nav__inner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding-block: 1rem 1.25rem;
+	}
+
+	.mobile-nav__link {
+		padding: 0.65rem 0;
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--ink-secondary);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.mobile-nav__link:hover {
+		color: var(--ink);
+	}
+
+	.mobile-nav__cta {
+		margin-top: 0.875rem;
+		width: 100%;
+	}
+
+	@media (max-width: 860px) {
+		.site-nav,
+		.site-header__cta {
+			display: none;
+		}
+
+		.menu-toggle {
+			display: inline-flex;
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.getElementById('menu-toggle');
+	const mobileNav = document.getElementById('mobile-nav');
+	if (toggle && mobileNav) {
+		toggle.addEventListener('click', () => {
+			const expanded = toggle.getAttribute('aria-expanded') === 'true';
+			toggle.setAttribute('aria-expanded', String(!expanded));
+			mobileNav.hidden = expanded;
+		});
+		mobileNav.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				toggle.setAttribute('aria-expanded', 'false');
+				mobileNav.hidden = true;
+			});
+		});
+	}
+</script>

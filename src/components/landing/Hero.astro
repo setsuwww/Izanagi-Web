@@ -1,0 +1,281 @@
+---
+const githubUrl = 'https://github.com/setsuwww/Flawshy';
+---
+
+<section class="hero-section">
+	<div class="container hero-grid">
+		<div class="hero-copy">
+			<p class="hero-meta">
+				<span>Python 3.11+</span>
+				<span aria-hidden="true">·</span>
+				<span>ASGI</span>
+				<span aria-hidden="true">·</span>
+				<span>Jinja2</span>
+				<span aria-hidden="true">·</span>
+				<span>Vite</span>
+				<span aria-hidden="true">·</span>
+				<span>Tailwind CSS</span>
+			</p>
+
+			<h1 class="hero-title">
+				Create with purpose.<br />
+				Build with Izanagi.
+			</h1>
+
+			<p class="hero-desc">
+				A lightweight Python web framework built around the Model, Controller, Route, and View architecture. Ship server-rendered HTML with SQLite tooling, middleware, authentication, and optional Vite asset bundling.
+			</p>
+
+			<div class="hero-install" aria-label="Install command">
+				<span class="hero-install__prompt" aria-hidden="true">$</span>
+				<code class="hero-install__cmd">pip install izanagi</code>
+				<button class="copy-btn" type="button" data-copy="pip install izanagi" aria-label="Copy pip install izanagi">
+					<span data-copy-label>Copy</span>
+				</button>
+			</div>
+
+			<div class="hero-actions">
+				<a class="btn btn--primary" href="/docs/">Read Documentation</a>
+				<a class="btn btn--secondary" href={githubUrl} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+			</div>
+		</div>
+
+		<div class="hero-showcase code-panel" aria-label="Izanagi code and project structure preview">
+			<div class="code-panel__bar hero-tabs" role="tablist" aria-label="Preview files">
+				<div class="hero-tabs__list">
+					<button class="hero-tab" role="tab" type="button" aria-selected="true" aria-controls="panel-structure" id="tab-structure">
+						Project Structure
+					</button>
+					<button class="hero-tab" role="tab" type="button" aria-selected="false" aria-controls="panel-model" id="tab-model">
+						user.py
+					</button>
+					<button class="hero-tab" role="tab" type="button" aria-selected="false" aria-controls="panel-layout" id="tab-layout">
+						app.html
+					</button>
+				</div>
+			</div>
+
+			<div id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" class="hero-panel">
+				<pre class="code-panel__pre"><code>my-project/
+├── app/
+│   ├── model/           <span class="tk-com"># Data &amp; database interaction</span>
+│   ├── controller/      <span class="tk-com"># Application logic</span>
+│   ├── route/           <span class="tk-com"># HTTP endpoint definitions</span>
+│   └── view/            <span class="tk-com"># Jinja2 HTML templates</span>
+│       ├── layouts/
+│       ├── components/
+│       ├── index.html
+│       └── user.html
+├── config/
+│   └── settings.py
+├── database/
+│   ├── migrations/
+│   ├── seeders/
+│   └── connection.py
+├── public/build/        <span class="tk-com"># Compiled Vite assets</span>
+├── resources/
+│   ├── css/
+│   └── js/
+├── .env
+├── main.py
+├── package.json         <span class="tk-com"># Added with --frontend</span>
+└── vite.config.js</code></pre>
+			</div>
+
+			<div id="panel-model" role="tabpanel" aria-labelledby="tab-model" class="hero-panel" hidden>
+				<pre class="code-panel__pre"><code><span class="tk-kw">from</span> izanagi.database <span class="tk-kw">import</span> Database, Model
+
+
+<span class="tk-kw">class</span> <span class="tk-fn">User</span>(Model):
+    table = <span class="tk-str">"users"</span>
+    fillable = (
+        <span class="tk-str">"name"</span>,
+        <span class="tk-str">"email"</span>,
+        <span class="tk-str">"password"</span>,
+    )
+
+
+database = Database(<span class="tk-str">"database/app.db"</span>)
+users = User(database)
+
+user = users.create(&#123;
+    <span class="tk-str">"name"</span>: <span class="tk-str">"Alice Example"</span>,
+    <span class="tk-str">"email"</span>: <span class="tk-str">"alice@example.com"</span>,
+    <span class="tk-str">"password"</span>: <span class="tk-str">"secret"</span>,
+&#125;)
+
+found = users.find(user[<span class="tk-str">"id"</span>])
+total = users.count()
+database.close()</code></pre>
+			</div>
+
+			<div id="panel-layout" role="tabpanel" aria-labelledby="tab-layout" class="hero-panel" hidden>
+				<pre class="code-panel__pre"><code><span class="tk-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tk-tag">&lt;html</span> <span class="tk-attr">lang</span>=<span class="tk-str">"en"</span><span class="tk-tag">&gt;</span>
+<span class="tk-tag">&lt;head&gt;</span>
+    <span class="tk-tag">&lt;meta</span> <span class="tk-attr">charset</span>=<span class="tk-str">"UTF-8"</span><span class="tk-tag">&gt;</span>
+    <span class="tk-tag">&lt;meta</span> <span class="tk-attr">name</span>=<span class="tk-str">"viewport"</span>
+          <span class="tk-attr">content</span>=<span class="tk-str">"width=device-width, initial-scale=1.0"</span><span class="tk-tag">&gt;</span>
+    <span class="tk-tag">&lt;title&gt;</span>&#123;&#123; title &#125;&#125;<span class="tk-tag">&lt;/title&gt;</span>
+
+    &#123;&#123; <span class="tk-fn">vite</span>() &#125;&#125;
+<span class="tk-tag">&lt;/head&gt;</span>
+<span class="tk-tag">&lt;body&gt;</span>
+    &#123;% <span class="tk-kw">block</span> content %&#125;&#123;% <span class="tk-kw">endblock</span> %&#125;
+<span class="tk-tag">&lt;/body&gt;</span>
+<span class="tk-tag">&lt;/html&gt;</span></code></pre>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero-section {
+		padding-block: clamp(3.5rem, 8vw, 6.25rem) clamp(4rem, 7vw, 5.75rem);
+		background-color: var(--bg);
+	}
+
+	.hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(2.5rem, 5vw, 4rem);
+		align-items: center;
+	}
+
+	.hero-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 1.25rem;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		color: var(--ink-muted);
+	}
+
+	.hero-title {
+		margin: 0 0 1.25rem;
+		font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.035em;
+		color: var(--ink);
+		text-wrap: balance;
+	}
+
+	.hero-desc {
+		margin: 0 0 1.875rem;
+		font-size: 1.0625rem;
+		line-height: 1.7;
+		color: var(--ink-secondary);
+		max-width: 52ch;
+	}
+
+	.hero-install {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		max-width: 24rem;
+		padding: 0.5rem 0.5rem 0.5rem 1rem;
+		margin-bottom: 1.5rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius);
+		background-color: var(--surface);
+	}
+
+	.hero-install__prompt {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		color: var(--accent-strong);
+		user-select: none;
+	}
+
+	.hero-install__cmd {
+		flex: 1;
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		color: var(--ink);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.hero-showcase {
+		min-width: 0;
+	}
+
+	.hero-tabs {
+		padding: 0 0.75rem;
+		justify-content: flex-start;
+	}
+
+	.hero-tabs__list {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		overflow-x: auto;
+	}
+
+	.hero-tab {
+		padding: 0.75rem 0.875rem;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: transparent;
+		color: var(--ink-muted);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 500;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: color 150ms var(--ease), border-color 150ms var(--ease);
+	}
+
+	.hero-tab:hover {
+		color: var(--ink-secondary);
+	}
+
+	.hero-tab[aria-selected='true'] {
+		color: var(--ink);
+		border-bottom-color: var(--accent);
+	}
+
+	.hero-panel .code-panel__pre {
+		min-height: 22rem;
+		font-size: 0.825rem;
+		line-height: 1.65;
+	}
+
+	@media (max-width: 980px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-panel .code-panel__pre {
+			min-height: auto;
+		}
+	}
+</style>
+
+<script>
+	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.hero-tab'));
+	tabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			tabs.forEach((t) => {
+				const active = t === tab;
+				t.setAttribute('aria-selected', String(active));
+				const panelId = t.getAttribute('aria-controls');
+				if (panelId) {
+					const panel = document.getElementById(panelId);
+					if (panel) panel.hidden = !active;
+				}
+			});
+		});
+	});
+</script>

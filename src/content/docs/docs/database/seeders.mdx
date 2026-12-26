@@ -1,0 +1,49 @@
+---
+title: Seeders
+description: Populating SQLite databases with initial or sample data using Izanagi seeders.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Seeders populate a database with initial or sample records. In a generated Izanagi project, seeder files are stored in `database/seeders/`.
+
+## Working Directory
+
+Run seeder commands from inside the generated project directory.
+
+## Generating a Seeder
+
+Create a new seeder file with `make:seeder`:
+
+```bash
+izanagi make:seeder users_seeder
+```
+
+## Running Seeders
+
+Execute database seeders with `db:seed`:
+
+```bash
+izanagi db:seed
+```
+
+## Command Summary
+
+| Command | Description |
+| --- | --- |
+| `izanagi make:seeder <name>` | Generate a new seeder file |
+| `izanagi db:seed` | Run database seeders |
+
+## Writing Seeder Logic
+
+Inside a seeder, models can be instantiated against an explicit `Database` connection using the verified `izanagi.database` API documented in [Models](/docs/fundamentals/models/).
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Exact generated seeder template signatures, runner ordering, and optional CLI flags (such as targeting a single seeder class) are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [CLI: Seeders](/docs/cli/seeders/)
+- [Migrations](/docs/database/migrations/)
+- [Models](/docs/fundamentals/models/)

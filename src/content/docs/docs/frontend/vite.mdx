@@ -1,0 +1,80 @@
+---
+title: Vite
+description: Using Vite with Izanagi for Hot Module Replacement in development and manifest-based builds in production.
+---
+
+Izanagi integrates with **Vite** for frontend development and production asset builds.
+
+## Requirements
+
+- **Node.js and npm** (required when using the frontend integration).
+
+## Create a Project with Frontend Integration
+
+Pass `--frontend` when scaffolding a new project:
+
+```bash
+izanagi init my-project --frontend
+```
+
+This adds `resources/` (`css/` and `js/`), `package.json`, and `vite.config.js` to the generated project.
+
+## Install Dependencies
+
+```bash
+cd my-project
+npm install
+```
+
+## Development Workflow
+
+Run the Vite development server in one terminal:
+
+```bash
+npm run dev
+```
+
+In a second terminal, start the Izanagi development server:
+
+```bash
+izanagi dev
+```
+
+During development, Vite serves frontend assets and provides **Hot Module Replacement (HMR)**.
+
+## Using the `vite()` Template Helper
+
+Izanagi provides a `vite()` Jinja2 template helper for loading frontend assets inside your layout:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    {{ vite() }}
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
+```
+
+## Production Build
+
+Build optimized assets and generate the Vite manifest:
+
+```bash
+npm run build
+```
+
+For production, Vite builds optimized assets into `public/build/` and generates a manifest. Izanagi uses that manifest to resolve the generated asset filenames automatically.
+
+## Related Guides
+
+- [Tailwind CSS](/docs/frontend/tailwindcss/)
+- [Assets](/docs/frontend/assets/)
+- [Frontend Configuration](/docs/configuration/frontend/)
+- [Views](/docs/fundamentals/views/)

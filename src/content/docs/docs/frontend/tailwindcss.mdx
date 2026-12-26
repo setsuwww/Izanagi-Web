@@ -1,0 +1,36 @@
+---
+title: Tailwind CSS
+description: Using Tailwind CSS inside Izanagi projects generated with --frontend.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi supports **Tailwind CSS** as part of its frontend integration, generating the styles needed by server-rendered Jinja2 templates.
+
+## Setup
+
+Create a project with frontend integration enabled and install Node dependencies:
+
+```bash
+izanagi init my-project --frontend
+cd my-project
+npm install
+```
+
+During development, run `npm run dev` alongside `izanagi dev`. Build production stylesheets with:
+
+```bash
+npm run build
+```
+
+Stylesheets are organized inside `resources/css/` and loaded via the `{{ vite() }}` helper inside your Jinja2 layout.
+
+<Aside type="note">
+**Configuration details:** The exact contents of the generated `resources/css/` entry file, `package.json` Tailwind version, and `vite.config.js` plugin setup require inspection of the `src/izanagi/` generator templates (not included in this workspace).
+</Aside>
+
+## Related Guides
+
+- [Vite](/docs/frontend/vite/)
+- [Assets](/docs/frontend/assets/)
+- [Views](/docs/fundamentals/views/)

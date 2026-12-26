@@ -1,0 +1,39 @@
+---
+title: Frontend Configuration
+description: Configuration files for views, Vite, and frontend assets in an Izanagi project.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+When a project is generated with `izanagi init my-project --frontend`, Izanagi includes dedicated frontend configuration and source files:
+
+```text
+my-project/
+├── public/
+│   └── build/
+├── resources/
+│   ├── css/
+│   └── js/
+├── package.json
+└── vite.config.js
+```
+
+| File / Directory | Purpose |
+| --- | --- |
+| `vite.config.js` | Vite build and dev-server configuration |
+| `package.json` | Frontend dependencies and `npm run dev` / `npm run build` scripts |
+| `resources/css/` | Source stylesheets including Tailwind CSS |
+| `resources/js/` | Source JavaScript modules |
+| `public/build/` | Built production assets and Vite manifest |
+
+In Jinja2 templates, assets are loaded with `{{ vite() }}`.
+
+<Aside type="note">
+**Template details:** Exact generated contents of `vite.config.js`, `package.json`, and any frontend-related settings inside `config/settings.py` require verification against the `src/izanagi/` repository (not included in this workspace).
+</Aside>
+
+## Related Guides
+
+- [Vite](/docs/frontend/vite/)
+- [Tailwind CSS](/docs/frontend/tailwindcss/)
+- [Assets](/docs/frontend/assets/)

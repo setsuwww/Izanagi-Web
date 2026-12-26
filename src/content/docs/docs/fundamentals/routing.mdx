@@ -1,0 +1,56 @@
+---
+title: Routing
+description: HTTP endpoint definitions, ASGI-based routing, and automatic view routing in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi uses an **ASGI-based HTTP engine** to handle incoming requests and route them to endpoints or HTML views.
+
+## Route Definitions
+
+Explicit HTTP endpoint definitions belong in `app/route/` inside a generated project:
+
+```text
+my-project/
+└── app/
+    ├── model/
+    ├── controller/
+    ├── route/
+    └── view/
+```
+
+Routes connect incoming HTTP requests to controller logic and support route-level middleware alongside global middleware and middleware groups.
+
+## Automatic View Routing
+
+Izanagi supports **automatic view routing**, which serves HTML views from `app/view/` without requiring you to define an explicit route for every page.
+
+In a newly generated project, starter templates exist at:
+
+- `app/view/index.html`
+- `app/view/user.html`
+
+Automatic view routing reduces boilerplate for standard HTML pages while explicit routes in `app/route/` handle custom endpoints and application workflows.
+
+## Middleware Integration
+
+According to the Izanagi framework specification, routing supports middleware at three levels:
+
+- **Global middleware** — Runs across the application.
+- **Middleware groups** — Applies shared middleware stacks to grouped routes.
+- **Route-level middleware** — Applies middleware directly to individual routes.
+
+See [Middleware](/docs/fundamentals/middleware/) for the built-in middleware list.
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Exact router imports, HTTP method registration helpers, path parameter syntax, and automatic view-routing edge cases (such as nested subdirectories or dynamic route precedence) are intentionally omitted here until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Controllers](/docs/fundamentals/controllers/)
+- [Views](/docs/fundamentals/views/)
+- [Middleware](/docs/fundamentals/middleware/)
+- [Requests](/docs/fundamentals/requests/)
+- [Responses](/docs/fundamentals/responses/)

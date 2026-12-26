@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import '../styles/landing.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Izanagi — Lightweight Python Web Framework',
+	description = 'Create with purpose. Build with Izanagi. A lightweight Python web framework built around Model, Controller, Route, and View architecture with ASGI, Jinja2, SQLite, Vite, and Tailwind CSS.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<slot />
+		<script>
+			function copyText(text: string): Promise<boolean> {
+				if (navigator.clipboard && window.isSecureContext) {
+					return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+				}
+				const area = document.createElement('textarea');
+				area.value = text;
+				area.setAttribute('readonly', '');
+				area.style.position = 'fixed';
+				area.style.opacity = '0';
+				document.body.appendChild(area);
+				area.select();
+				let ok = false;
+				try {
+					ok = document.execCommand('copy');
+				} catch {
+					ok = false;
+				}
+				area.remove();
+				return Promise.resolve(ok);
+			}
+
+			document.addEventListener('click', async (event) => {
+				const target = event.target as HTMLElement | null;
+				const btn = target?.closest<HTMLButtonElement>('[data-copy]');
+				if (!btn) return;
+				const text = btn.getAttribute('data-copy');
+				if (!text) return;
+				const ok = await copyText(text);
+				if (!ok) return;
+				const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+				const original = label ? label.textContent : btn.textContent;
+				btn.setAttribute('data-copied', 'true');
+				if (label) {
+					label.textContent = 'Copied';
+				}
+				window.setTimeout(() => {
+					btn.removeAttribute('data-copied');
+					if (label && original) {
+						label.textContent = original;
+					}
+				}, 1800);
+			});
+		</script>
+	</body>
+</html>

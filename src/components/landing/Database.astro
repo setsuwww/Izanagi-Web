@@ -1,0 +1,174 @@
+---
+const dbItems = [
+	{
+		label: 'Connections',
+		text: 'Explicit SQLite connections via Database(path) or Database(":memory:") for tests and temporary operations.',
+	},
+	{
+		label: 'Parameterized SQL',
+		text: 'Execute SQL statements safely through database.execute(...) alongside model-based query helpers.',
+	},
+	{
+		label: 'Transactions',
+		text: 'Group related database writes atomically against the SQLite backend.',
+	},
+	{
+		label: 'Mass Assignment Protection',
+		text: 'Declare allowed columns in fillable. Undeclared keys in create() or update() raise a ValueError.',
+	},
+	{
+		label: 'Migrations',
+		text: 'Manage schema lifecycle with make:migration, migrate, migrate:status, migrate:rollback, migrate:reset, and migrate:fresh.',
+	},
+	{
+		label: 'Seeders',
+		text: 'Generate and run database seeders with make:seeder and db:seed to populate initial or sample records.',
+	},
+];
+---
+
+<section class="section section--subtle" id="database">
+	<div class="container db-grid">
+		<div class="db-copy">
+			<p class="section-kicker">Database</p>
+			<h2 class="section-title">Explicit SQLite tooling with safe model defaults</h2>
+			<p class="section-lead">
+				Izanagi ships with SQLite as its initial database backend—combining connection management, transactions, migrations, seeders, and a lightweight model layer that validates configuration at initialization.
+			</p>
+
+			<dl class="db-list">
+				{dbItems.map((item) => (
+					<div class="db-list__row">
+						<dt>{item.label}</dt>
+						<dd>{item.text}</dd>
+					</div>
+				))}
+			</dl>
+
+			<a class="inline-link" href="/docs/database/">Explore database docs →</a>
+		</div>
+
+		<div class="db-code">
+			<div class="code-panel">
+				<div class="code-panel__bar">
+					<span>app/model/user.py</span>
+					<span>Verified Model API</span>
+				</div>
+				<pre class="code-panel__pre"><code><span class="tk-kw">from</span> izanagi.database <span class="tk-kw">import</span> Database, Model
+
+
+<span class="tk-kw">class</span> <span class="tk-fn">User</span>(Model):
+    table = <span class="tk-str">"users"</span>
+    fillable = (<span class="tk-str">"name"</span>, <span class="tk-str">"email"</span>)
+
+
+database = Database(<span class="tk-str">":memory:"</span>)
+database.execute(<span class="tk-str">"""
+    CREATE TABLE users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )
+"""</span>)
+
+users = User(database)
+
+<span class="tk-com"># Create with automatic UTC ISO 8601 timestamps</span>
+user = users.create(&#123;
+    <span class="tk-str">"name"</span>: <span class="tk-str">"John Doe"</span>,
+    <span class="tk-str">"email"</span>: <span class="tk-str">"john@example.com"</span>,
+&#125;)
+
+<span class="tk-com"># Query, update, count, delete</span>
+matching = users.where(<span class="tk-str">"name"</span>, <span class="tk-str">"John Doe"</span>)
+updated = users.update(1, &#123;<span class="tk-str">"name"</span>: <span class="tk-str">"John Smith"</span>&#125;)
+total = users.count()
+exists = users.exists(1)
+deleted = users.delete(1)
+
+database.close()</code></pre>
+			</div>
+
+			<div class="code-panel db-cli">
+				<div class="code-panel__bar">
+					<span>Migration &amp; seeder workflow</span>
+					<span>CLI</span>
+				</div>
+				<pre class="code-panel__pre"><code><span class="tk-com"># Generate and run migrations</span>
+izanagi make:migration create_users_table
+izanagi migrate
+izanagi migrate:status
+
+<span class="tk-com"># Roll back latest batch or reset all</span>
+izanagi migrate:rollback
+izanagi migrate:reset
+
+<span class="tk-com"># Populate initial or sample data</span>
+izanagi make:seeder users_seeder
+izanagi db:seed</code></pre>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.db-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+		gap: clamp(2.5rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.db-list {
+		margin: 2rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.db-list__row {
+		padding: 0.95rem 0;
+		border-bottom: 1px solid var(--border);
+		display: grid;
+		grid-template-columns: 11.5rem minmax(0, 1fr);
+		gap: 1rem;
+		align-items: baseline;
+	}
+
+	.db-list__row dt {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.db-list__row dd {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		color: var(--ink-secondary);
+	}
+
+	.db-code {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		min-width: 0;
+	}
+
+	.db-cli .code-panel__pre {
+		font-size: 0.825rem;
+	}
+
+	@media (max-width: 980px) {
+		.db-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.db-list__row {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+	}
+</style>

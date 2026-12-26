@@ -1,0 +1,61 @@
+---
+title: Installation
+description: Requirements and instructions for installing Izanagi and setting up a development environment.
+---
+
+Izanagi requires **Python 3.11 or newer**.
+
+- **Node.js and npm** are also required when using the optional frontend integration (`--frontend`).
+
+## Verify Python Version
+
+Confirm that a supported Python version is available in your environment:
+
+```bash
+python3 --version
+```
+
+## Install Izanagi
+
+Install the package with `pip`:
+
+```bash
+pip install izanagi
+```
+
+Verify the installation by printing the framework version:
+
+```bash
+izanagi --version
+```
+
+## Installing from Source (Framework Development)
+
+If you are contributing to or developing Izanagi itself, clone the framework repository, create a virtual environment, and install the package in editable mode with development dependencies:
+
+```bash
+git clone <repository-url>
+cd izanagi
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+```
+
+### Development Checks
+
+The framework repository uses `pytest` for testing and `ruff` for linting and formatting:
+
+```bash
+# Run the test suite
+python -m pytest -v
+
+# Check lint rules
+python -m ruff check .
+
+# Format Python source files
+python -m ruff format .
+```
+
+## Next Steps
+
+Once Izanagi is installed, continue to [First Application](/docs/getting-started/first-application/) to generate your first project and start the development server.

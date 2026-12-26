@@ -1,0 +1,32 @@
+---
+title: Application Configuration
+description: Application-level configuration via config/settings.py and development server defaults in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Project-level application configuration lives in `config/settings.py` inside a generated Izanagi project.
+
+```text
+my-project/
+└── config/
+    └── settings.py
+```
+
+## Development Server Default
+
+When started with `izanagi dev`, the development server listens on:
+
+```text
+http://127.0.0.1:8000
+```
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) and generated template for `config/settings.py` are not included in this documentation workspace. Specific setting names, types, default values, and CLI host/port flags are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Environment Configuration](/docs/configuration/environment/)
+- [Database Configuration](/docs/configuration/database/)
+- [Frontend Configuration](/docs/configuration/frontend/)

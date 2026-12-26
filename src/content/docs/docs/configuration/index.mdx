@@ -1,0 +1,25 @@
+---
+title: Configuration
+description: Overview of application, database, environment, and frontend configuration files in an Izanagi project.
+---
+
+A generated Izanagi project centralizes configuration across dedicated files:
+
+```text
+my-project/
+├── config/
+│   └── settings.py
+├── database/
+│   └── connection.py
+├── .env
+└── .gitignore
+```
+
+## Configuration Guides
+
+| Guide | Focus |
+| --- | --- |
+| [Application Configuration](/docs/configuration/application/) | Application settings in `config/settings.py` and default development server behavior |
+| [Database Configuration](/docs/configuration/database/) | SQLite database configuration and `database/connection.py` |
+| [Environment Configuration](/docs/configuration/environment/) | Managing local secrets and environment values in `.env` |
+| [Frontend Configuration](/docs/configuration/frontend/) | View/template setup and current status of frontend tooling configuration |

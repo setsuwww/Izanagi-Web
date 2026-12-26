@@ -1,0 +1,190 @@
+---
+const githubUrl = 'https://github.com/setsuwww/Flawshy';
+
+const principles = [
+	{
+		num: '01',
+		title: 'Python owns the backend',
+		desc: 'Application logic, database interaction, and ASGI HTTP request processing stay cleanly in Python.',
+	},
+	{
+		num: '02',
+		title: 'HTML rendered on the server',
+		desc: 'Jinja2 delivers standard HTML with inheritance and components—no client-side framework runtime required.',
+	},
+	{
+		num: '03',
+		title: 'Optional frontend tooling',
+		desc: 'Add Vite and Tailwind CSS with --frontend when needed, keeping frontend JavaScript strictly optional.',
+	},
+	{
+		num: '04',
+		title: 'Clear separation of responsibilities',
+		desc: 'Model, Controller, Route, and View each have a single directory and well-defined job.',
+	},
+	{
+		num: '05',
+		title: 'Maintainable, explicit code',
+		desc: 'Explicit database connections, validated model configuration, and mass assignment protection make behavior predictable.',
+	},
+	{
+		num: '06',
+		title: 'Developer-friendly CLI',
+		desc: 'One CLI handles project scaffolding, local serving, migrations, seeders, and application contexts.',
+	},
+];
+---
+
+<section class="section" id="philosophy">
+	<div class="container">
+		<div class="section-header">
+			<p class="section-kicker">Development philosophy</p>
+			<h2 class="section-title">Lightweight by architecture, deliberate by design</h2>
+			<p class="section-lead">
+				Standard web applications should not require a heavy JavaScript runtime to render a page. Izanagi keeps the server-side core focused and lets you adopt modern frontend tooling only where it adds value.
+			</p>
+		</div>
+
+		<div class="philosophy-grid">
+			{principles.map((p) => (
+				<article class="philosophy-item">
+					<span class="philosophy-item__num">{p.num}</span>
+					<h3>{p.title}</h3>
+					<p>{p.desc}</p>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<section class="section section--subtle cta-section">
+	<div class="container cta-inner">
+		<h2 class="cta-title">Ready to build with purpose?</h2>
+		<p class="cta-lead">
+			Install Izanagi and start building your next Python web application.
+		</p>
+
+		<div class="cta-install">
+			<span class="cta-install__prompt" aria-hidden="true">$</span>
+			<code>pip install izanagi</code>
+			<button class="copy-btn" type="button" data-copy="pip install izanagi" aria-label="Copy pip install izanagi">
+				<span data-copy-label>Copy</span>
+			</button>
+		</div>
+
+		<div class="cta-actions">
+			<a class="btn btn--primary" href="/docs/getting-started/">Read the Documentation</a>
+			<a class="btn btn--secondary" href={githubUrl} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.philosophy-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.5rem 2.25rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.philosophy-item__num {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--accent-strong);
+		font-variant-numeric: tabular-nums;
+		margin-bottom: 0.75rem;
+	}
+
+	.philosophy-item h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.05rem;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+		color: var(--ink);
+	}
+
+	.philosophy-item p {
+		margin: 0;
+		font-size: 0.925rem;
+		line-height: 1.65;
+		color: var(--ink-secondary);
+	}
+
+	.cta-section {
+		padding-block: clamp(4.5rem, 9vw, 7rem);
+	}
+
+	.cta-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.cta-title {
+		margin: 0 0 0.875rem;
+		font-size: clamp(2rem, 3.6vw, 2.85rem);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.12;
+		color: var(--ink);
+		text-wrap: balance;
+	}
+
+	.cta-lead {
+		margin: 0 0 2rem;
+		font-size: 1.0625rem;
+		color: var(--ink-secondary);
+		max-width: 34rem;
+	}
+
+	.cta-install {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		max-width: 23rem;
+		padding: 0.5rem 0.5rem 0.5rem 1rem;
+		margin-bottom: 1.5rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius);
+		background-color: var(--surface);
+		text-align: left;
+	}
+
+	.cta-install__prompt {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		color: var(--accent-strong);
+		user-select: none;
+	}
+
+	.cta-install code {
+		flex: 1;
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		color: var(--ink);
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+	}
+
+	@media (max-width: 900px) {
+		.philosophy-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 580px) {
+		.philosophy-grid {
+			grid-template-columns: 1fr;
+			gap: 1.75rem;
+		}
+	}
+</style>

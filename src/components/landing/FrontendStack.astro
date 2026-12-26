@@ -1,0 +1,214 @@
+---
+---
+
+<section class="section" id="frontend">
+	<div class="container">
+		<div class="frontend-header">
+			<div class="section-header" style="margin-bottom: 0;">
+				<p class="section-kicker">Frontend integration</p>
+				<h2 class="section-title">Server-rendered HTML, modern frontend assets</h2>
+				<p class="section-lead">
+					Izanagi renders HTML on the server with Jinja2. When you want Vite and Tailwind CSS, generate the project with <code>--frontend</code>—JavaScript stays optional rather than mandatory for every page.
+				</p>
+			</div>
+
+			<a class="inline-link" href="/docs/frontend/">Explore frontend guide →</a>
+		</div>
+
+		<div class="stack-row" aria-label="Integrated frontend stack">
+			<div class="stack-cell">
+				<span class="stack-cell__role">Server logic</span>
+				<span class="stack-cell__name">Python + ASGI</span>
+			</div>
+			<div class="stack-cell">
+				<span class="stack-cell__role">Templates</span>
+				<span class="stack-cell__name">Jinja2 SSR</span>
+			</div>
+			<div class="stack-cell">
+				<span class="stack-cell__role">Dev &amp; builds</span>
+				<span class="stack-cell__name">Vite</span>
+			</div>
+			<div class="stack-cell">
+				<span class="stack-cell__role">Styling</span>
+				<span class="stack-cell__name">Tailwind CSS</span>
+			</div>
+		</div>
+
+		<div class="frontend-code-grid">
+			<div class="code-panel">
+				<div class="code-panel__bar">
+					<span>app/view/layouts/app.html</span>
+					<span>&#123;&#123; vite() &#125;&#125; helper</span>
+				</div>
+				<pre class="code-panel__pre"><code><span class="tk-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tk-tag">&lt;html</span> <span class="tk-attr">lang</span>=<span class="tk-str">"en"</span><span class="tk-tag">&gt;</span>
+<span class="tk-tag">&lt;head&gt;</span>
+    <span class="tk-tag">&lt;meta</span> <span class="tk-attr">charset</span>=<span class="tk-str">"UTF-8"</span><span class="tk-tag">&gt;</span>
+    <span class="tk-tag">&lt;meta</span> <span class="tk-attr">name</span>=<span class="tk-str">"viewport"</span>
+          <span class="tk-attr">content</span>=<span class="tk-str">"width=device-width, initial-scale=1.0"</span><span class="tk-tag">&gt;</span>
+    <span class="tk-tag">&lt;title&gt;</span>&#123;&#123; title &#125;&#125;<span class="tk-tag">&lt;/title&gt;</span>
+
+    &#123;&#123; <span class="tk-fn">vite</span>() &#125;&#125;
+<span class="tk-tag">&lt;/head&gt;</span>
+<span class="tk-tag">&lt;body&gt;</span>
+    &#123;% <span class="tk-kw">block</span> content %&#125;&#123;% <span class="tk-kw">endblock</span> %&#125;
+<span class="tk-tag">&lt;/body&gt;</span>
+<span class="tk-tag">&lt;/html&gt;</span></code></pre>
+			</div>
+
+			<div class="code-panel">
+				<div class="code-panel__bar">
+					<span>app/view/index.html</span>
+					<span>Template inheritance</span>
+				</div>
+				<pre class="code-panel__pre"><code>&#123;% <span class="tk-kw">extends</span> <span class="tk-str">"layouts/app.html"</span> %&#125;
+
+&#123;% <span class="tk-kw">block</span> content %&#125;
+    <span class="tk-tag">&lt;h1&gt;</span>Welcome to Izanagi<span class="tk-tag">&lt;/h1&gt;</span>
+    <span class="tk-tag">&lt;p&gt;</span>&#123;&#123; message &#125;&#125;<span class="tk-tag">&lt;/p&gt;</span>
+&#123;% <span class="tk-kw">endblock</span> %&#125;</code></pre>
+				<div class="frontend-lifecycle">
+					<div>
+						<strong>Development</strong>
+						<p>Run <code>npm run dev</code> alongside <code>izanagi dev</code>. Vite serves assets with Hot Module Replacement (HMR).</p>
+					</div>
+					<div>
+						<strong>Production</strong>
+						<p>Run <code>npm run build</code> to output optimized assets and a manifest under <code>public/build/</code>. Izanagi resolves them automatically via <code>vite()</code>.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.frontend-header {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-bottom: 2.5rem;
+		flex-wrap: wrap;
+	}
+
+	.frontend-header code {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		color: var(--ink);
+	}
+
+	.stack-row {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		border-top: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
+		margin-bottom: 2.5rem;
+	}
+
+	.stack-cell {
+		padding: 1.25rem 1.5rem 1.25rem 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		border-right: 1px solid var(--border);
+	}
+
+	.stack-cell:not(:first-child) {
+		padding-left: 1.5rem;
+	}
+
+	.stack-cell:last-child {
+		border-right: 0;
+		padding-right: 0;
+	}
+
+	.stack-cell__role {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--ink-muted);
+	}
+
+	.stack-cell__name {
+		font-size: 1.05rem;
+		font-weight: 600;
+		color: var(--ink);
+		letter-spacing: -0.015em;
+	}
+
+	.frontend-code-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		align-items: stretch;
+	}
+
+	.frontend-code-grid .code-panel {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.frontend-lifecycle {
+		margin-top: auto;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		padding: 1.25rem;
+		border-top: 1px solid var(--border);
+		background-color: rgba(255, 255, 255, 0.015);
+	}
+
+	.frontend-lifecycle strong {
+		display: block;
+		font-size: 0.875rem;
+		color: var(--ink);
+		margin-bottom: 0.35rem;
+	}
+
+	.frontend-lifecycle p {
+		margin: 0;
+		font-size: 0.85rem;
+		line-height: 1.6;
+		color: var(--ink-secondary);
+	}
+
+	.frontend-lifecycle code {
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		color: var(--ink);
+	}
+
+	@media (max-width: 960px) {
+		.frontend-code-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.stack-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.stack-cell {
+			padding: 1rem 1rem 1rem 0;
+		}
+
+		.stack-cell:nth-child(even) {
+			border-right: 0;
+			padding-left: 1rem;
+			padding-right: 0;
+		}
+
+		.stack-cell:nth-child(odd) {
+			padding-left: 0;
+		}
+
+		.stack-cell:nth-child(-n + 2) {
+			border-bottom: 1px solid var(--border);
+		}
+
+		.frontend-lifecycle {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

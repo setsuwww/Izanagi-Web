@@ -1,0 +1,186 @@
+/* Shared landing page structural rhythm and typography */
+
+.section {
+	padding-block: clamp(4.5rem, 8vw, 6.5rem);
+	border-top: 1px solid var(--border);
+	scroll-margin-top: var(--nav-height);
+}
+
+.section--subtle {
+	background-color: var(--bg-subtle);
+}
+
+.section-header {
+	max-width: 42rem;
+	margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.section-kicker {
+	display: block;
+	margin: 0 0 0.75rem;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--accent-strong);
+	letter-spacing: 0.01em;
+}
+
+.section-title {
+	margin: 0 0 1rem;
+	font-size: clamp(1.75rem, 3vw, 2.35rem);
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.025em;
+	color: var(--ink);
+	text-wrap: balance;
+}
+
+.section-lead {
+	margin: 0;
+	font-size: 1.05rem;
+	line-height: 1.7;
+	color: var(--ink-secondary);
+	max-width: 62ch;
+}
+
+/* Buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0.625rem 1.25rem;
+	border-radius: var(--radius);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	flex-shrink: 0;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.btn--primary {
+	background-color: var(--ink);
+	color: var(--bg);
+}
+
+.btn--primary:hover {
+	background-color: #ffffff;
+}
+
+.btn--secondary {
+	background-color: transparent;
+	color: var(--ink);
+	border-color: var(--border-strong);
+}
+
+.btn--secondary:hover {
+	background-color: var(--surface);
+	border-color: rgba(226, 232, 240, 0.28);
+}
+
+.btn--ghost {
+	background-color: transparent;
+	color: var(--ink-secondary);
+	padding-inline: 0.75rem;
+}
+
+.btn--ghost:hover {
+	color: var(--ink);
+}
+
+/* Inline code panels */
+.code-panel {
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.code-panel__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.7rem 1rem;
+	border-bottom: 1px solid var(--border);
+	background-color: rgba(255, 255, 255, 0.015);
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--ink-muted);
+}
+
+.code-panel__pre {
+	margin: 0;
+	padding: 1.25rem 1.25rem;
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+	line-height: 1.72;
+	color: var(--ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.code-panel__pre code {
+	font-family: inherit;
+}
+
+/* Syntax coloring helpers */
+.tk-kw { color: var(--syn-kw); }
+.tk-str { color: var(--syn-str); }
+.tk-fn { color: var(--syn-fn); }
+.tk-num { color: var(--syn-num); }
+.tk-com { color: var(--syn-com); }
+.tk-tag { color: var(--syn-tag); }
+.tk-attr { color: var(--syn-attr); }
+
+/* Text link with trailing arrow */
+.inline-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: var(--accent-strong);
+	transition: color 160ms var(--ease);
+}
+
+.inline-link:hover {
+	color: #d0dcff;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* Copy control button */
+.copy-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 32px;
+	padding: 0.25rem 0.65rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: transparent;
+	color: var(--ink-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 500;
+	white-space: nowrap;
+	flex-shrink: 0;
+	cursor: pointer;
+	transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.copy-btn:hover {
+	color: var(--ink);
+	border-color: var(--border-strong);
+	background-color: rgba(255, 255, 255, 0.04);
+}
+
+.copy-btn[data-copied='true'] {
+	color: var(--syn-str);
+	border-color: rgba(139, 213, 179, 0.4);
+}

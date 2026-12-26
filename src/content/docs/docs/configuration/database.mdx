@@ -1,0 +1,48 @@
+---
+title: Database Configuration
+description: Configuring SQLite database connections in an Izanagi project.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi currently uses **SQLite** as its initial database backend. Project connection configuration lives in `database/connection.py`.
+
+```text
+my-project/
+└── database/
+    ├── migrations/
+    ├── seeders/
+    └── connection.py
+```
+
+## Verified Connection Targets
+
+When constructing `izanagi.database.Database`, two connection patterns are verified in the existing Izanagi `Models` documentation:
+
+### Persistent SQLite File
+
+```python
+from izanagi.database import Database
+
+database = Database("database/app.db")
+```
+
+### In-Memory SQLite Database
+
+Useful for tests and temporary operations:
+
+```python
+from izanagi.database import Database
+
+database = Database(":memory:")
+```
+
+<Aside type="note">
+**API signature status:** The generated template contents of `database/connection.py` and any SQLite-related keys in `config/settings.py` or `.env` are not present in this documentation workspace and are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Database Connections](/docs/database/connections/)
+- [Models](/docs/fundamentals/models/)
+- [Environment Configuration](/docs/configuration/environment/)

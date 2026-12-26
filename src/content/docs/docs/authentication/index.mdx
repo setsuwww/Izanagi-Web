@@ -1,0 +1,26 @@
+---
+title: Authentication
+description: Overview of password hashing, registration, login, sessions, and authentication middleware in Izanagi.
+---
+
+Izanagi includes built-in authentication utilities designed around security-conscious defaults and database-backed sessions.
+
+## Confirmed Capabilities
+
+According to the official Izanagi README, the authentication layer includes:
+
+- **Password hashing** using **PBKDF2-HMAC-SHA256**
+- **User registration and login**
+- **Database-backed sessions** stored in the SQLite database
+- **Session expiration**
+- **HTTP-only session cookies**
+- **Authentication, guest, and required-authentication middleware**
+
+## Guides in This Section
+
+| Guide | Topic |
+| --- | --- |
+| [Registration](/docs/authentication/registration/) | User registration and PBKDF2-HMAC-SHA256 password hashing |
+| [Login](/docs/authentication/login/) | Credential verification and session establishment |
+| [Sessions](/docs/authentication/sessions/) | Database-backed sessions, expiration, and HTTP-only cookies |
+| [Middleware](/docs/authentication/middleware/) | Authentication, guest, and required-authentication middleware |

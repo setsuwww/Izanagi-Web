@@ -1,0 +1,230 @@
+---
+const layers = [
+	{
+		num: '01',
+		name: 'Route',
+		path: 'app/route/',
+		summary: 'Defines HTTP endpoints and maps incoming ASGI requests to application handlers. Supports automatic view routing for standard HTML pages.',
+		href: '/docs/fundamentals/routing/',
+	},
+	{
+		num: '02',
+		name: 'Controller',
+		path: 'app/controller/',
+		summary: 'Holds application logic, keeping request handling, business rules, and data coordination separate from routes and templates.',
+		href: '/docs/fundamentals/controllers/',
+	},
+	{
+		num: '03',
+		name: 'Model',
+		path: 'app/model/',
+		summary: 'Represents database tables on top of explicit SQLite connections, with mass assignment protection and automatic UTC ISO 8601 timestamps.',
+		href: '/docs/fundamentals/models/',
+	},
+	{
+		num: '04',
+		name: 'View',
+		path: 'app/view/',
+		summary: 'Renders server-side HTML using Jinja2 with template inheritance, reusable components, filters, globals, and optional Vite assets.',
+		href: '/docs/fundamentals/views/',
+	},
+];
+---
+
+<section class="section" id="architecture">
+	<div class="container">
+		<div class="section-header">
+			<p class="section-kicker">Architecture</p>
+			<h2 class="section-title">Structured around Model, Controller, Route, and View</h2>
+			<p class="section-lead">
+				MCRV gives every responsibility a predictable place in the project tree. Routes stay concise, controllers own logic, models guard data access, and Jinja2 views stay focused on presentation.
+			</p>
+		</div>
+
+		<div class="arch-diagram" aria-label="MCRV request flow diagram">
+			<svg viewBox="0 0 960 220" width="960" height="220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTTP Request flows into Route, then Controller, which communicates with Model and SQLite, and renders a Jinja2 View returning an HTTP Response">
+				<defs>
+					<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+						<path d="M1 1.5L8.5 5L1 8.5" stroke="#6c8cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+					</marker>
+				</defs>
+
+				<!-- Connecting paths -->
+				<line x1="145" y1="84" x2="210" y2="84" stroke="#465063" stroke-width="1.5" marker-end="url(#arrow)" />
+				<line x1="365" y1="84" x2="430" y2="84" stroke="#465063" stroke-width="1.5" marker-end="url(#arrow)" />
+				<line x1="595" y1="84" x2="660" y2="84" stroke="#465063" stroke-width="1.5" marker-end="url(#arrow)" />
+				<line x1="815" y1="84" x2="880" y2="84" stroke="#465063" stroke-width="1.5" marker-end="url(#arrow)" />
+
+				<!-- Controller <-> Model bidirectional -->
+				<line x1="512" y1="122" x2="512" y2="152" stroke="#465063" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+				<line x1="595" y1="184" x2="660" y2="184" stroke="#465063" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+
+				<!-- Automatic view routing bypass -->
+				<path d="M287 46V24H738V46" stroke="#6c8cff" stroke-width="1.35" stroke-dasharray="4 4" marker-end="url(#arrow)" opacity="0.85" />
+				<text x="512" y="16" text-anchor="middle" fill="#a9b4c6" font-family="IBM Plex Mono, monospace" font-size="11">automatic view routing</text>
+
+				<!-- Nodes -->
+				<rect x="20" y="54" width="124" height="60" rx="6" fill="#121721" stroke="rgba(226,232,240,0.16)" />
+				<text x="82" y="80" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">HTTP Request</text>
+				<text x="82" y="99" text-anchor="middle" fill="#7f8ca3" font-family="IBM Plex Mono, monospace" font-size="11">ASGI</text>
+
+				<rect x="212" y="48" width="152" height="72" rx="6" fill="#121721" stroke="#6c8cff" stroke-opacity="0.55" />
+				<text x="288" y="79" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Route</text>
+				<text x="288" y="99" text-anchor="middle" fill="#85a0ff" font-family="IBM Plex Mono, monospace" font-size="11">app/route/</text>
+
+				<rect x="432" y="48" width="162" height="72" rx="6" fill="#121721" stroke="#6c8cff" stroke-opacity="0.55" />
+				<text x="513" y="79" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Controller</text>
+				<text x="513" y="99" text-anchor="middle" fill="#85a0ff" font-family="IBM Plex Mono, monospace" font-size="11">app/controller/</text>
+
+				<rect x="662" y="48" width="152" height="72" rx="6" fill="#121721" stroke="#6c8cff" stroke-opacity="0.55" />
+				<text x="738" y="79" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">View</text>
+				<text x="738" y="99" text-anchor="middle" fill="#85a0ff" font-family="IBM Plex Mono, monospace" font-size="11">Jinja2 · app/view/</text>
+
+				<rect x="882" y="54" width="60" height="60" rx="6" fill="#121721" stroke="rgba(226,232,240,0.16)" />
+				<text x="912" y="80" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">HTML</text>
+				<text x="912" y="98" text-anchor="middle" fill="#7f8ca3" font-family="IBM Plex Mono, monospace" font-size="10">resp</text>
+
+				<!-- Model + SQLite row -->
+				<rect x="432" y="154" width="162" height="58" rx="6" fill="#121721" stroke="#6c8cff" stroke-opacity="0.55" />
+				<text x="513" y="180" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Model</text>
+				<text x="513" y="198" text-anchor="middle" fill="#85a0ff" font-family="IBM Plex Mono, monospace" font-size="11">app/model/</text>
+
+				<rect x="662" y="154" width="152" height="58" rx="6" fill="#121721" stroke="rgba(226,232,240,0.16)" />
+				<text x="738" y="180" text-anchor="middle" fill="#eef2f7" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">SQLite</text>
+				<text x="738" y="198" text-anchor="middle" fill="#7f8ca3" font-family="IBM Plex Mono, monospace" font-size="11">database/</text>
+			</svg>
+		</div>
+
+		<div class="arch-list">
+			{layers.map((layer) => (
+				<article class="arch-item">
+					<div class="arch-item__top">
+						<span class="arch-item__num">{layer.num}</span>
+						<span class="arch-item__path">{layer.path}</span>
+					</div>
+					<h3 class="arch-item__name">{layer.name}</h3>
+					<p class="arch-item__summary">{layer.summary}</p>
+					<a class="inline-link" href={layer.href}>Learn more →</a>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.arch-diagram {
+		padding: clamp(1.25rem, 3vw, 2rem);
+		margin-bottom: 2.5rem;
+		background-color: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		overflow-x: auto;
+	}
+
+	.arch-diagram svg {
+		width: 100%;
+		min-width: 680px;
+		height: auto;
+	}
+
+	.arch-list {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.arch-item {
+		display: flex;
+		flex-direction: column;
+		padding: 1.75rem 1.5rem 0.5rem 0;
+		border-right: 1px solid var(--border);
+	}
+
+	.arch-item:not(:first-child) {
+		padding-left: 1.5rem;
+	}
+
+	.arch-item:last-child {
+		border-right: 0;
+		padding-right: 0;
+	}
+
+	.arch-item__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-bottom: 0.875rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.arch-item__num {
+		color: var(--accent-strong);
+	}
+
+	.arch-item__path {
+		color: var(--ink-muted);
+	}
+
+	.arch-item__name {
+		margin: 0 0 0.625rem;
+		font-size: 1.2rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--ink);
+	}
+
+	.arch-item__summary {
+		margin: 0 0 1.25rem;
+		font-size: 0.925rem;
+		line-height: 1.65;
+		color: var(--ink-secondary);
+		flex: 1;
+	}
+
+	@media (max-width: 980px) {
+		.arch-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.arch-item {
+			padding: 1.75rem 1.25rem 1.5rem 0;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.arch-item:nth-child(even) {
+			border-right: 0;
+			padding-left: 1.25rem;
+			padding-right: 0;
+		}
+
+		.arch-item:nth-child(odd) {
+			padding-left: 0;
+		}
+
+		.arch-item:nth-last-child(-n + 2) {
+			border-bottom: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.arch-list {
+			grid-template-columns: 1fr;
+		}
+
+		.arch-item,
+		.arch-item:nth-child(even),
+		.arch-item:nth-child(odd) {
+			padding: 1.5rem 0;
+			border-right: 0;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.arch-item:last-child {
+			border-bottom: 0;
+		}
+	}
+</style>

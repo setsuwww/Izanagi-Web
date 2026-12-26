@@ -1,0 +1,180 @@
+---
+const builtins = [
+	{ name: 'Authentication middleware', desc: 'Loads session-backed authentication state for incoming requests.' },
+	{ name: 'Guest middleware', desc: 'Restricts selected routes to unauthenticated visitors.' },
+	{ name: 'Required-authentication middleware', desc: 'Protects endpoints that require a valid authenticated session.' },
+	{ name: 'CORS middleware', desc: 'Handles Cross-Origin Resource Sharing policy and headers.' },
+	{ name: 'Request logging', desc: 'Records incoming HTTP request activity.' },
+	{ name: 'Security headers', desc: 'Attaches HTTP security headers to outgoing responses.' },
+];
+---
+
+<section class="section" id="middleware">
+	<div class="container">
+		<div class="section-header">
+			<p class="section-kicker">Middleware</p>
+			<h2 class="section-title">Layered request processing with built-in safeguards</h2>
+			<p class="section-lead">
+				Compose behavior across global middleware, middleware groups, and route-level middleware. Every stage runs cleanly between the ASGI server and your application handler.
+			</p>
+		</div>
+
+		<ol class="pipeline" aria-label="Middleware execution flow">
+			<li class="pipeline__step">
+				<span class="pipeline__label">Entry</span>
+				<strong>ASGI Request</strong>
+			</li>
+			<li class="pipeline__step pipeline__step--active">
+				<span class="pipeline__label">Scope 01</span>
+				<strong>Global Middleware</strong>
+			</li>
+			<li class="pipeline__step pipeline__step--active">
+				<span class="pipeline__label">Scope 02</span>
+				<strong>Middleware Groups</strong>
+			</li>
+			<li class="pipeline__step pipeline__step--active">
+				<span class="pipeline__label">Scope 03</span>
+				<strong>Route Middleware</strong>
+			</li>
+			<li class="pipeline__step">
+				<span class="pipeline__label">Handler</span>
+				<strong>Controller / View</strong>
+			</li>
+		</ol>
+
+		<div class="builtin-grid">
+			{builtins.map((item) => (
+				<div class="builtin-item">
+					<h3>{item.name}</h3>
+					<p>{item.desc}</p>
+				</div>
+			))}
+		</div>
+
+		<div class="section-footer-link">
+			<a class="inline-link" href="/docs/fundamentals/middleware/">Read middleware documentation →</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.pipeline {
+		list-style: none;
+		margin: 0 0 2.5rem;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+
+	.pipeline__step {
+		position: relative;
+		padding: 1.125rem 1.125rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background-color: var(--surface);
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+
+	.pipeline__step--active {
+		border-color: var(--accent-border);
+	}
+
+	.pipeline__label {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--ink-muted);
+	}
+
+	.pipeline__step--active .pipeline__label {
+		color: var(--accent-strong);
+	}
+
+	.pipeline__step strong {
+		font-size: 0.925rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.builtin-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		border-top: 1px solid var(--border);
+	}
+
+	.builtin-item {
+		padding: 1.5rem 1.5rem 1.5rem 0;
+		border-bottom: 1px solid var(--border);
+		border-right: 1px solid var(--border);
+	}
+
+	.builtin-item:nth-child(3n + 1) {
+		padding-left: 0;
+	}
+
+	.builtin-item:not(:nth-child(3n + 1)) {
+		padding-left: 1.5rem;
+	}
+
+	.builtin-item:nth-child(3n) {
+		border-right: 0;
+		padding-right: 0;
+	}
+
+	.builtin-item h3 {
+		margin: 0 0 0.45rem;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.builtin-item p {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		color: var(--ink-secondary);
+	}
+
+	.section-footer-link {
+		margin-top: 1.75rem;
+	}
+
+	@media (max-width: 960px) {
+		.pipeline {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.builtin-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.builtin-item,
+		.builtin-item:not(:nth-child(3n + 1)),
+		.builtin-item:nth-child(3n) {
+			padding: 1.25rem 1.25rem 1.25rem 0;
+			border-right: 1px solid var(--border);
+		}
+
+		.builtin-item:nth-child(even) {
+			padding-left: 1.25rem;
+			padding-right: 0;
+			border-right: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.pipeline,
+		.builtin-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.builtin-item,
+		.builtin-item:nth-child(even),
+		.builtin-item:nth-child(3n + 1) {
+			padding: 1.125rem 0;
+			border-right: 0;
+		}
+	}
+</style>

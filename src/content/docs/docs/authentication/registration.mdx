@@ -1,0 +1,26 @@
+---
+title: Registration
+description: User registration and PBKDF2-HMAC-SHA256 password hashing in Izanagi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Izanagi provides built-in user registration utilities and hashes passwords using **PBKDF2-HMAC-SHA256**.
+
+## Password Hashing
+
+Storing plaintext passwords in a database is unsafe. Izanagi uses **PBKDF2-HMAC-SHA256** so stored password values are derived hashes rather than raw user passwords.
+
+## Related Model Safeguards
+
+When persisting user records through `izanagi.database.Model`, **mass assignment protection** restricts `create()` and `update()` payloads to fields explicitly declared in `fillable`. Attempting to pass undeclared fields (such as privilege flags) raises a `ValueError`. See [Models](/docs/fundamentals/models/#mass-assignment-protection) for the verified example.
+
+<Aside type="note">
+**API signature status:** The Python framework source code (`src/izanagi/`) is not included in this documentation workspace. Exact registration function names, PBKDF2 iteration counts, salt formatting, validation errors, and user table schema requirements are intentionally omitted until verified against the framework source.
+</Aside>
+
+## Related Guides
+
+- [Login](/docs/authentication/login/)
+- [Sessions](/docs/authentication/sessions/)
+- [Models](/docs/fundamentals/models/)

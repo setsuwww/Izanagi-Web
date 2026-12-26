@@ -1,0 +1,37 @@
+---
+title: Database
+description: Overview of SQLite database management, models, migrations, seeders, and transactions in Izanagi.
+---
+
+Izanagi currently uses **SQLite** as its initial database backend.
+
+## Capabilities
+
+The framework provides:
+
+- **Database connection management** via `izanagi.database.Database` and the project `database/connection.py` module
+- **Parameterized SQL execution** through `database.execute(...)`
+- **Transaction support** for grouping database operations atomically
+- **Model-based operations** with mass assignment protection and automatic UTC ISO 8601 timestamps (see [Models](/docs/fundamentals/models/))
+- **Migration management** to run, inspect, roll back, reset, and refresh schemas
+- **Database seeders** to populate initial or sample data
+
+## Project Database Layout
+
+```text
+my-project/
+└── database/
+    ├── migrations/
+    ├── seeders/
+    └── connection.py
+```
+
+## Guides in This Section
+
+| Guide | Topic |
+| --- | --- |
+| [Connections](/docs/database/connections/) | Creating, configuring, and closing SQLite `Database` connections |
+| [Migrations](/docs/database/migrations/) | Schema migration lifecycle and CLI commands |
+| [Seeders](/docs/database/seeders/) | Populating initial or sample records |
+| [Transactions](/docs/database/transactions/) | SQLite transaction support overview |
+| [Models](/docs/fundamentals/models/) | Complete verified `Model` CRUD API reference |

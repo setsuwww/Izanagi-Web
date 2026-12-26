@@ -1,0 +1,38 @@
+---
+title: Assets
+description: How Izanagi manages and resolves frontend assets across development and production.
+---
+
+Izanagi provides automatic frontend asset resolution between development and production environments through its Vite integration and the `vite()` template helper.
+
+## Asset Directories
+
+When generated with `izanagi init my-project --frontend`, the project includes:
+
+```text
+my-project/
+├── public/
+│   └── build/
+├── resources/
+│   ├── css/
+│   └── js/
+├── package.json
+└── vite.config.js
+```
+
+| Directory | Purpose |
+| --- | --- |
+| `resources/css/` | Source CSS / Tailwind CSS files |
+| `resources/js/` | Source JavaScript files |
+| `public/build/` | Built production assets and Vite manifest |
+
+## How Resolution Works
+
+- **Development**: While `npm run dev` is running, Vite serves frontend assets directly and provides Hot Module Replacement (HMR).
+- **Production**: After running `npm run build`, Vite writes optimized assets and a manifest. Izanagi reads the manifest to resolve the generated asset files automatically via `{{ vite() }}`.
+
+## Related Guides
+
+- [Vite](/docs/frontend/vite/)
+- [Tailwind CSS](/docs/frontend/tailwindcss/)
+- [Frontend Configuration](/docs/configuration/frontend/)

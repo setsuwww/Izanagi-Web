@@ -1,0 +1,44 @@
+---
+title: Commands
+description: Complete reference of all 13 built-in Izanagi CLI commands.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The following commands are provided by the Izanagi CLI as documented in the official framework README.
+
+## Command Reference
+
+| Command | Description |
+| --- | --- |
+| `izanagi init <name>` | Create a new project |
+| `izanagi init <name> --frontend` | Create a project with frontend integration (Vite, Tailwind CSS, `resources/`) |
+| `izanagi dev` | Start the development server (default: `http://127.0.0.1:8000`) |
+| `izanagi make:migration <name>` | Generate a migration |
+| `izanagi migrate` | Run pending migrations |
+| `izanagi migrate:status` | Display migration status |
+| `izanagi migrate:rollback` | Roll back the latest migration batch |
+| `izanagi migrate:reset` | Roll back all applied migrations |
+| `izanagi migrate:fresh` | Drop application tables and rerun migrations |
+| `izanagi make:seeder <name>` | Generate a seeder |
+| `izanagi db:seed` | Run database seeders |
+| `izanagi createcontext <name>` | Generate an application context |
+| `izanagi --version` | Display the framework version |
+
+## Development Server
+
+Start the development server from inside your project directory:
+
+```bash
+izanagi dev
+```
+
+By default, the server runs at `http://127.0.0.1:8000`. When using `--frontend`, run `npm run dev` in a separate terminal alongside `izanagi dev`.
+
+<Aside type="caution">
+**Destructive command:** `izanagi migrate:fresh` drops existing application tables and recreates them. Do not run it against a database containing data you need to preserve.
+</Aside>
+
+## Working Directory Note
+
+Run project-specific database commands (`migrate`, `migrate:status`, `migrate:rollback`, `migrate:reset`, `migrate:fresh`, and `db:seed`) from inside the generated project directory.

@@ -1,0 +1,110 @@
+---
+const authItems = [
+	{
+		label: 'Password Hashing',
+		value: 'PBKDF2-HMAC-SHA256',
+		desc: 'Derives password hashes instead of storing raw credentials.',
+	},
+	{
+		label: 'User Accounts',
+		value: 'Registration & Login',
+		desc: 'Built-in utilities covering sign-up and credential verification flows.',
+	},
+	{
+		label: 'Session Storage',
+		value: 'Database-Backed',
+		desc: 'Stores session records in SQLite with server-side lookup and expiration.',
+	},
+	{
+		label: 'Session Cookies',
+		value: 'HTTP-Only Cookies',
+		desc: 'Keeps session identifiers inaccessible to client-side JavaScript.',
+	},
+	{
+		label: 'Route Guards',
+		value: 'Auth & Guest Middleware',
+		desc: 'Separates public guest views from protected authenticated endpoints.',
+	},
+];
+---
+
+<section class="section section--subtle" id="authentication">
+	<div class="container auth-grid">
+		<div class="auth-copy">
+			<p class="section-kicker">Authentication</p>
+			<h2 class="section-title">Session-based authentication built with conservative defaults</h2>
+			<p class="section-lead">
+				Izanagi provides core authentication utilities out of the box—pairing PBKDF2-HMAC-SHA256 password hashing with database-backed sessions, expiration, HTTP-only cookies, and route-level guards.
+			</p>
+			<a class="inline-link auth-link" href="/docs/authentication/">Explore authentication docs →</a>
+		</div>
+
+		<div class="auth-spec" role="list">
+			{authItems.map((item) => (
+				<div class="auth-row" role="listitem">
+					<div class="auth-row__head">
+						<span class="auth-row__label">{item.label}</span>
+						<span class="auth-row__value">{item.value}</span>
+					</div>
+					<p class="auth-row__desc">{item.desc}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.auth-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(2.5rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.auth-link {
+		margin-top: 1.75rem;
+	}
+
+	.auth-spec {
+		border-top: 1px solid var(--border);
+	}
+
+	.auth-row {
+		padding: 1.2rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.auth-row__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin-bottom: 0.35rem;
+	}
+
+	.auth-row__label {
+		font-size: 0.975rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.auth-row__value {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--accent-strong);
+	}
+
+	.auth-row__desc {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: var(--ink-secondary);
+	}
+
+	@media (max-width: 900px) {
+		.auth-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
